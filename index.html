@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafarNama Travels</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#home" class="logo">✈ SafarNama</a>
+  <button id="menuBtn" aria-label="Menu">☰</button>
+  <nav id="nav"><a href="#places">Destinations</a><a href="#calc">Trip cost</a><a href="#reviews">Reviews</a><a href="#book">Book</a></nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div>
+  <div class="plane">✈</div>
+  <div class="heroText">
+    <h1>Your next trip to <span id="typed"></span></h1>
+    <p>Mountains, cities and beaches, planned for you.</p>
+    <a href="#places" class="btn">Explore destinations</a>
+  </div>
+  <div class="mountain back"></div><div class="mountain front"></div>
+</section>
+
+<section class="stats">
+  <div><b data-count="1200">0</b>Happy travellers</div>
+  <div><b data-count="6">0</b>Destinations</div>
+  <div><b data-count="8">0</b>Years of trips</div>
+</section>
+
+<section id="places" class="reveal">
+  <h2>Where do you want to go?</h2>
+  <input id="search" placeholder="Search a destination" aria-label="Search">
+  <div class="filters">
+    <button class="active" data-type="all">All</button><button data-type="mountain">Mountains</button><button data-type="city">Cities</button><button data-type="beach">Beaches</button>
+  </div>
+  <div id="cards" class="grid"></div>
+  <p id="empty" hidden>No destination found. Try another name.</p>
+</section>
+
+<section id="calc" class="reveal box">
+  <h2>Trip cost calculator</h2>
+  <label>Destination <select id="place"></select></label>
+  <label>Travellers <input id="people" type="number" min="1" max="20" value="2"></label>
+  <label>Days <input id="days" type="range" min="3" max="14" value="5"><span id="dayText"></span></label>
+  <p class="total">Estimated total: <b id="total"></b></p>
+</section>
+
+<section id="reviews" class="reveal">
+  <h2>Traveller reviews</h2>
+  <blockquote id="review"></blockquote>
+</section>
+
+<section id="book" class="reveal box">
+  <h2>Book your trip</h2>
+  <form id="form">
+    <input id="name" placeholder="Full name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="tel" placeholder="Phone (11 digits)" pattern="[0-9]{11}" required>
+    <input id="date" type="date" aria-label="Travel date" required>
+    <button class="btn">Request booking</button>
+  </form>
+</section>
+
+<footer>© 2026 SafarNama Travels. Demo project with sample data.</footer>
+<div id="popup" hidden><div><h3 id="popupText"></h3><p>This is a demo, so nothing was sent.</p><button class="btn" id="close">Close</button></div></div>
+<script src="script.js"></script>
+</body>
+</html>
